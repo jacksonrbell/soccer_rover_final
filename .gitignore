@@ -1,0 +1,8 @@
+# exclude from git repo
+build/
+.vscode/
+*.uf2
+*.elf
+*.bin
+*.map
+*.dis
