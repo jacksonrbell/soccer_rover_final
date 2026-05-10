@@ -1,5 +1,6 @@
 # exclude from git repo
 build/
+*:Zone.Identifier
 .vscode/
 *.uf2
 *.elf
