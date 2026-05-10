@@ -53,7 +53,7 @@
 #define ENCODER_2_PIN       4
 #define ENCODER_PPR         4                               // pulses per rev
 #define ENCODER_DEBOUNCE_US 20000                           // 20ms min between pulses
-#define WHEEL_DIA_MM        64.7f                         // wheel diameter
+#define WHEEL_DIA_MM        64.7f                           // wheel diameter
 #define WHEEL_CIRC_MM       (3.14159f * WHEEL_DIA_MM)       // wheel circumference ~= 197
 #define MM_PER_PULSE        (WHEEL_CIRC_MM / ENCODER_PPR)   // 49.5
 
@@ -77,7 +77,7 @@
                                              // ~43ms — each real sensor dropout looks like 2-3 misses (~2000ms real tolerance)
 
 // ToF center ROI — 4x4 minimum enforced by hardware (Y axis inverted: TopLeftY > BotRightY)
-// lower Y = physically higher aim; higher Y = toward floor
+// lower Y = physically higher
 
 // 16x16 (full FOV — picks up floor on white surfaces)
 //#define TOF_ROI_TOP_LEFT_X      0
@@ -110,12 +110,12 @@
 //#define TOF_ROI_BOT_RIGHT_Y     6
 
 // search scan parameters
-#define TOF_SCAN_STEP_DEG       6.0f    // rotate this many degrees between stops (covers ball at up to 300mm)
-#define TOF_SCAN_STOP_TOL_DEG   2.0f    // heading tolerance to consider step complete
-#define TOF_SCAN_DWELL_MS       100    // ms between readings at each stop (one ToF cycle)
-#define TOF_SCAN_READINGS       3       // readings taken per stop
-#define TOF_SCAN_CONFIRM        1       // min valid readings required to declare detection
-#define TOF_SCAN_LOCK_TIMEOUT   3       // max dwell cycles to wait for a valid reading before skipping step
+#define TOF_SCAN_STEP_DEG       6.0f    
+#define TOF_SCAN_STOP_TOL_DEG   2.0f    
+#define TOF_SCAN_DWELL_MS       100     
+#define TOF_SCAN_READINGS       3       
+#define TOF_SCAN_CONFIRM        1       
+#define TOF_SCAN_LOCK_TIMEOUT   3       
 
 // gameplay thresholds (tune on hardware)
 #define BALL_DETECT_DISTANCE_MM     200
@@ -136,7 +136,7 @@
 // bno055 registers
 #define BNO055_OPR_MODE_REG         0x3D
 #define BNO055_MODE_CONFIG          0x00
-#define BNO055_MODE_IMUPLUS         0x08    // accel + gyro only (relative heading, no mag)
+#define BNO055_MODE_IMUPLUS         0x08    
 #define BNO055_CALIB_STAT_REG       0x35
 
 #define BNO055_EUL_HEADING_LSB      0x1A
@@ -171,7 +171,7 @@
 #define GOAL_RIGHT_X_MM             1524
 #define OPP_GOAL_X_MM               1067.0f
 #define OWN_GOAL_X_MM               1067.0f
-#define OWN_GOAL_LINE_Y_MM          305.0f      // goal entrance (goals are 1' deep)
+#define OWN_GOAL_LINE_Y_MM          305.0f      
 #define OPP_GOAL_LINE_Y_MM          3263.0f
 
 // starting position (relative to IMU)
