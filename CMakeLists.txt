@@ -11,12 +11,12 @@ set(CMAKE_CXX_STANDARD 17)
 pico_sdk_init()
 
 file(GLOB VL53L3CX_SOURCES
-    lib/vl53l3cx/core/src/*.c
-    lib/vl53l3cx/platform/src/*.c
+    third_party/vl53l3cx/core/src/*.c
+    third_party/vl53l3cx/platform/src/*.c
 )
 
 add_executable(soccer_rover_final
-    src/rover_test_3.cpp
+    src/main.cpp
     src/sensors/tca9548a.cpp
     src/sensors/vl53l3cx.cpp
     src/sensors/tcrt5000.cpp
@@ -38,8 +38,8 @@ target_include_directories(soccer_rover_final PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src/sensors
     ${CMAKE_CURRENT_SOURCE_DIR}/src/imu
     ${CMAKE_CURRENT_SOURCE_DIR}/src/control
-    ${CMAKE_CURRENT_SOURCE_DIR}/lib/vl53l3cx/core/inc
-    ${CMAKE_CURRENT_SOURCE_DIR}/lib/vl53l3cx/platform/inc
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/vl53l3cx/core/inc
+    ${CMAKE_CURRENT_SOURCE_DIR}/third_party/vl53l3cx/platform/inc
 )
 
 target_link_libraries(soccer_rover_final
